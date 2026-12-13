@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажер фраз — Английский и Немецкий</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Тренажер фраз</h1>
+      <p class="description">Изучайте английские и немецкие фразы с переводом на русский и подсказками по тональности.</p>
+    </header>
+
+    <section class="language-filter" aria-label="Выбор языка примеров">
+      <button class="language-button active" type="button" data-language="all" aria-pressed="true">Все</button>
+      <button class="language-button" type="button" data-language="en" aria-pressed="false">Английский</button>
+      <button class="language-button" type="button" data-language="de" aria-pressed="false">Немецкий</button>
+    </section>
+
+    <section class="phrase-selector" aria-label="Выбор фразы">
+      <label for="phrase-select">Фраза</label>
+      <select id="phrase-select" name="phrase"></select>
+      <button id="show-breakdown" type="button">Показать разбор</button>
+    </section>
+
+    <article id="phrase-card" class="phrase-card" aria-live="polite">
+      <div class="card-top">
+        <span id="language-label" class="language-label"></span>
+        <span id="tone-label" class="tone-label"></span>
+      </div>
+      <p id="original-text" class="original-text"></p>
+      <p id="translation-text" class="translation-text"></p>
+      <p id="hint-text" class="hint-text"></p>
+    </article>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

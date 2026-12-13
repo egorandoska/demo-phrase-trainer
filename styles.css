@@ -1,0 +1,246 @@
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #dbe3ef;
+  --surface: #ffffff;
+  --background: #f4f7fb;
+  --accent: #eef4ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top right, #eaf2ff 0, transparent 28rem),
+    var(--background);
+}
+
+.container {
+  width: min(720px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.page-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.page-header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.description {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.language-filter {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.language-button,
+#show-breakdown {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.language-button {
+  padding: 10px 18px;
+  color: var(--text);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.language-button:hover,
+.language-button:focus-visible {
+  border-color: #93b4f7;
+  background: var(--accent);
+}
+
+.language-button.active {
+  border-color: var(--primary);
+  color: #ffffff;
+  background: var(--primary);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.18);
+}
+
+.phrase-selector {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(219, 227, 239, 0.8);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 30px rgba(51, 65, 85, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.phrase-selector label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#phrase-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 42px 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#phrase-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+#show-breakdown {
+  padding: 10px 18px;
+  border-color: var(--primary);
+  color: #ffffff;
+  background: var(--primary);
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.16);
+}
+
+#show-breakdown:hover,
+#show-breakdown:focus-visible {
+  border-color: var(--primary-dark);
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+#show-breakdown:active {
+  transform: translateY(0);
+}
+
+.phrase-card {
+  margin-top: 18px;
+  padding: 24px;
+  border: 1px solid rgba(219, 227, 239, 0.9);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(51, 65, 85, 0.12);
+}
+
+.card-top {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.language-label,
+.tone-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.language-label {
+  color: #1d4ed8;
+  background: #eaf1ff;
+}
+
+.tone-label {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.original-text {
+  margin: 0 0 12px;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.translation-text {
+  margin: 0 0 14px;
+  color: #334155;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+.hint-text {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  color: var(--muted);
+  background: #f8fafc;
+  line-height: 1.5;
+}
+
+.language-button:focus-visible,
+#show-breakdown:focus-visible,
+#phrase-select:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.24);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 20px, 720px);
+    padding: 28px 0;
+  }
+
+  .language-filter {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .language-button {
+    padding-inline: 8px;
+  }
+
+  .phrase-selector {
+    grid-template-columns: 1fr;
+  }
+
+  #show-breakdown {
+    width: 100%;
+  }
+
+  .phrase-card {
+    padding: 20px;
+  }
+}
